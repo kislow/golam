@@ -42,13 +42,17 @@ jobs:
 
       - name: Package artifacts
         run: |
-          mkdir -p dist
-          ditto -c -k --keepParent \
-            app/Gloam/DerivedData/Build/Products/Release/Gloam.app \
-            "dist/Gloam-$GITHUB_REF_NAME.app.zip"
+          mkdir -p dist "$RUNNER_TEMP/dmg"
+          ditto app/Gloam/DerivedData/Build/Products/Release/Gloam.app "$RUNNER_TEMP/dmg/Gloam.app"
+          ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
+          hdiutil create -volname "Gloam" -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO \
+            "dist/Gloam-$GITHUB_REF_NAME.dmg"
+          if [ "${GLOAM_SIGN:-}" = "1" ]; then
+            codesign --sign "Developer ID Application" --timestamp "dist/Gloam-$GITHUB_REF_NAME.dmg"
+          fi
           ditto -c -k --keepParent build/gloam "dist/gloam-extension-$GITHUB_REF_NAME.zip"
 
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "Gloam $GITHUB_REF_NAME" --generate-notes dist/*.zip
+        run: gh release create "$GITHUB_REF_NAME" --title "Gloam $GITHUB_REF_NAME" --generate-notes dist/*

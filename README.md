@@ -13,7 +13,7 @@ Safari on macOS only. On Chrome or Firefox the same job is already covered by fr
 No build needed. Grab the latest [release](https://github.com/kislow/gloam/releases):
 
 - `gloam-extension-vX.Y.Z.zip`: unzip, then Safari > Settings > Developer > Add Temporary Extension and select the unzipped `gloam` folder. Works today; reload after Safari fully quits.
-- `Gloam-vX.Y.Z.app.zip`: the wrapper app. Until releases are notarized (see below), Gatekeeper blocks downloaded copies; building from source avoids that.
+- `Gloam-vX.Y.Z.dmg`: mount and drag Gloam to Applications. Until releases are notarized (see below), Gatekeeper blocks downloaded copies; building from source avoids that.
 
 Either way Safari needs, one time: Settings > Advanced > "Show features for web developers", then Settings > Developer > "Allow unsigned extensions".
 
