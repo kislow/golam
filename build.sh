@@ -1,5 +1,7 @@
 #!/bin/bash
-# One command: darkreader engine -> icons -> Gloam rebrand -> wrapper -> /Applications.
+# One command: engine -> icons -> Gloam rebrand -> wrapper -> /Applications.
+# Usage: ./build.sh [--no-install]  (CI: skip the /Applications install step)
+# GLOAM_VERSION=x.y.z overrides the app's MARKETING_VERSION (release stamping).
 # Temporary-extension testing loads build/gloam directly (Safari > Developer).
 # Ad-hoc signed: Safari needs Settings > Developer > "Allow unsigned extensions".
 # Swap CODE_SIGN_IDENTITY for a "Developer ID Application" cert once one is provisioned.
@@ -8,6 +10,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")" && pwd)"
 resources="$root/app/Gloam/Gloam Extension/Resources"
 venv="$root/tools/.venv"
+engine_tag="${DARKREADER_TAG:-v4.9.129}"
 
 ensure_venv() {
   if [ ! -x "$venv/bin/python" ]; then
@@ -22,20 +25,25 @@ gen_icons() {
 }
 
 build_engine() {
+  if [ ! -d "$root/darkreader" ]; then
+    git clone --depth 1 --branch "$engine_tag" \
+      https://github.com/darkreader/darkreader.git "$root/darkreader"
+  fi
   cd "$root/darkreader"
   [ -d node_modules ] || npm ci
   npm run build
 }
 
 sync_extension() {
-  "$root/rebrand.sh"
+  "$root/tools/rebrand.sh"
   rsync -a --delete --exclude Info.plist "$root/build/gloam/" "$resources/"
 }
 
 build_app() {
   cd "$root/app/Gloam"
   xcodebuild -project Gloam.xcodeproj -scheme Gloam -configuration Release \
-    CODE_SIGN_IDENTITY=- -derivedDataPath ./DerivedData build
+    CODE_SIGN_IDENTITY=- -derivedDataPath ./DerivedData \
+    ${GLOAM_VERSION:+MARKETING_VERSION="$GLOAM_VERSION"} build
 }
 
 install_app() {
@@ -53,6 +61,10 @@ gen_icons
 build_engine
 sync_extension
 build_app
-install_app
-echo "Done: /Applications/Gloam.app"
+if [ "${1:-}" = "--no-install" ]; then
+  echo "Done (no install): $root/app/Gloam/DerivedData/Build/Products/Release/Gloam.app"
+else
+  install_app
+  echo "Done: /Applications/Gloam.app"
+fi
 echo "Temp-extension folder (Safari > Settings > Developer): $root/build/gloam"

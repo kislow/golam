@@ -7,7 +7,7 @@
 # including the site-fix configs, which is why *.config joins the pass.
 set -euo pipefail
 
-root="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/darkreader/build/release/chrome"
 out="$root/build/gloam"
 icons="$root/icon/toolbar"
@@ -28,6 +28,7 @@ rebrand_strings() {
   # delete the dark-sites entry before renames can obscure it; generic
   # identifier renames run last so the URL rules see original domains
   sed -i '' '/^darkreader\.org$/d' "$out/config/dark-sites.config"
+  # shellcheck disable=SC2016  # literal ${HELP_URL} is the point: it patches JS template literals
   find "$out" \( -name "*.js" -o -name "*.html" -o -name "*.json" -o -name "*.config" -o -name "*.css" -o -name "*.svg" \) -print0 |
     while IFS= read -r -d '' f; do
       sed -i '' \

@@ -1,0 +1,54 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        env:
+          GLOAM_VERSION: ${{ github.ref_name }}
+        run: GLOAM_VERSION="${GLOAM_VERSION#v}" ./build.sh --no-install
+
+      - name: Import signing certificate
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: .github/scripts/import-signing-cert.sh
+
+      - name: Sign and notarize
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: .github/scripts/sign-and-notarize.sh
+
+      - name: Package artifacts
+        run: |
+          mkdir -p dist
+          ditto -c -k --keepParent \
+            app/Gloam/DerivedData/Build/Products/Release/Gloam.app \
+            "dist/Gloam-$GITHUB_REF_NAME.app.zip"
+          ditto -c -k --keepParent build/gloam "dist/gloam-extension-$GITHUB_REF_NAME.zip"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "Gloam $GITHUB_REF_NAME" --generate-notes dist/*.zip
