@@ -1,9 +1,17 @@
-# Gloam
+<p align="center">
+  <img src="assets/icon.png" width="140" alt="Gloam app icon">
+</p>
 
-Free, open source dark mode for Safari on macOS. A native Safari web extension with per-site dynamic theming, built and installed with one command. No account, no purchase, no telemetry.
+<h1 align="center">Gloam</h1>
 
-<img src="assets/screenshots/popup.png" width="340" alt="Gloam popup: per-site toggle, dark/light mode, brightness, contrast, sepia and grayscale controls">
+<p align="center">
+  Free, open source dark mode for Safari on macOS.<br>
+  Per-site dynamic theming, one-command build. No account, no purchase, no telemetry.
+</p>
 
+<p align="center">
+  <img src="assets/screenshots/popup.png" width="340" alt="Gloam popup: per-site toggle, dark/light mode, brightness, contrast, sepia and grayscale controls">
+</p>
 
 ## Intention
 
