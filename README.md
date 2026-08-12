@@ -22,7 +22,7 @@ Either way Safari needs, one time: Settings > Advanced > "Show features for web 
 Prereqs: full Xcode (not just Command Line Tools), Node 20+, `jq`.
 
 ```bash
-git clone git@github.com:kislow/gloam.git && cd gloam
+git clone https://github.com/kislow/gloam.git && cd gloam
 make
 ```
 
