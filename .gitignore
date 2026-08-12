@@ -1,0 +1,7 @@
+.DS_Store
+build/
+darkreader/
+icon/
+tools/.venv/
+app/Gloam/DerivedData/
+app/Gloam/Gloam Extension/Resources/
