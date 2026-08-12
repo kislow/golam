@@ -7,7 +7,7 @@
 # Swap CODE_SIGN_IDENTITY for a "Developer ID Application" cert once one is provisioned.
 set -euo pipefail
 
-root="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "$(dirname "$0")/.." && pwd)"
 resources="$root/app/Gloam/Gloam Extension/Resources"
 venv="$root/tools/.venv"
 engine_tag="${DARKREADER_TAG:-v4.9.129}"

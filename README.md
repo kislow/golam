@@ -30,7 +30,7 @@ make
 
 ## How it works
 
-- `build.sh` runs the whole chain: icons, engine build, bundle transform, Xcode build, install and Safari registration.
+- `tools/build.sh` runs the whole chain: icons, engine build, bundle transform, Xcode build, install and Safari registration.
 - The theming engine is built from a pinned upstream clone in `darkreader/`, kept pristine so version bumps never conflict.
 - `tools/rebrand.sh` turns that build into the Gloam bundle: Gloam naming throughout (including injected CSS classes and data attributes), Gloam icons and wordmark, the twilight color theme, promo UI hidden, locales trimmed to English. A verify gate fails the build if any upstream branding leaks through.
 - `tools/` also generates every icon from `assets/me_emoji.png`.
