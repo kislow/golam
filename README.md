@@ -2,6 +2,9 @@
 
 Free, open source dark mode for Safari on macOS. A native Safari web extension with per-site dynamic theming, built and installed with one command. No account, no purchase, no telemetry.
 
+<img src="assets/screenshots/popup.png" width="340" alt="Gloam popup: per-site toggle, dark/light mode, brightness, contrast, sepia and grayscale controls">
+
+
 ## Intention
 
 Safari dark mode extensions are paid apps because Safari extensions ship through Apple's developer program, so every author charges to cover it. I did not want to pay for dark mode, and I did not want to build yet another theming engine either: per-site dynamic theming is a solved problem in open source. Gloam takes inspiration from Dark Reader, wraps a proven engine, and spends its effort on being a clean Safari citizen instead: native wrapper app, its own identity and twilight theme, promo-free UI, one-command reproducible build.
